@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int parent[10], size[10];
+
+int find(int x) {
+    return parent[x] = (parent[x] == x) ? x : find(parent[x]);
+}
+
+void unionSet(int x, int y) {
+    int rx = find(x), ry = find(y);
+    if (rx == ry) return;
+    if (size[rx] < size[ry]) swap(rx, ry);
+    parent[ry] = rx;
+    size[rx] += size[ry];
+}
+
+int main() {
+    for (int i = 0; i < 10; i++) parent[i] = i, size[i] = 1;
+
+    unionSet(1, 2);
+    unionSet(2, 3);
+    unionSet(4, 5);
+    unionSet(5, 6);
+    unionSet(3, 6);
+
+    cout << "Find(6): " << find(6) << "\n";
+    cout << "Parent: ";
+    for (int i = 0; i < 10; i++) cout << parent[i] << " ";
+}

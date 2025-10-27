@@ -1,0 +1,53 @@
+#include<iostream>
+using namespace std;
+class Bino
+{
+	int k,S[30],add,top;
+	public:
+		int Binomial(int,int);
+};
+int Bino :: Binomial(int i,int j)
+{
+	top=-1;
+	k=0;
+	L1:if ((i!=j)&&(j!=0))
+	{
+		S[++top]=i-1;
+		S[++top]=j-1;
+		S[++top]=3;
+        S[++top]=i-1;
+		S[++top]=j;
+		S[++top]=3;		
+	}
+	else 
+	    k++;
+	 if(top==-1)
+      	return(k);
+    else
+    {
+    	add=S[top--];
+    	j=S[top--];
+    	i=S[top--];
+    	if(add==3)
+    	{
+    		goto L1;
+		}
+	}
+	return 0;
+}
+int main()
+{
+	Bino B;
+	int a,b,val;
+	cout<<"\n Enter two values:";
+	cin>>a>>b;
+	if (a>b)
+	{
+		val=B.Binomial(a,b);
+		cout<<"\n Binomial coefficient of"<<a<<"&"<<b<<"is:"<<val;
+	}
+	else
+	{
+		cout<<"\n invalid input";
+	}
+}

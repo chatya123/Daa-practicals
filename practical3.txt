@@ -1,0 +1,67 @@
+#include<iostream>
+using namespace std;
+class SearchEle
+{
+	int S[50],addr,top,A[50],n,i,no,j,k;
+	public:
+		SearchEle()
+		{
+			i=1;
+		}
+		void Get();
+		void Search();
+};
+void SearchEle :: Get()
+{
+	cout<<"\n Enter the size of elements:";
+	cin>>n;
+	
+	cout<<"\n Enter the elements:";
+	for(int m=1;m<=n;m++)
+	{
+		cin>>A[m];
+	}
+	cout<<"\n Enter the element to be searched:";
+	cin>>no;
+}
+void SearchEle :: Search()
+{
+	int j,k,top=0;
+	L1:if(i<n)
+	{
+		S[++top]=i;
+		S[++top]=2;
+		i++;
+		goto L1;
+		
+		L2:j=S[top--];
+		if(A[j]==no)
+		{
+			k=j;
+			cout<<"\n Element is found at position:"<<k;
+			return;
+		}
+		else
+		{
+			k=0;
+		}
+	}
+	if(top==0 && k==0)
+	{
+		cout<<"\n Element is not found:";
+	}
+	else
+	{
+		addr=S[top--];
+		if(addr==2)
+			goto L2;
+	}
+}
+int main()
+{
+	SearchEle S;
+	int val;
+	
+	S.Get();
+	S.Search();
+}

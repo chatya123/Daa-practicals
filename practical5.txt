@@ -1,0 +1,116 @@
+#include<iostream>
+using namespace std;
+class AdjustMinHeap
+{
+	int a[10],n;
+	public:
+		void Adjust(int,int);
+		void Heapify(int);
+		void Get();
+		void Show();
+};
+void AdjustMinHeap :: Get()
+{
+	cout<<"\n Enter the size of heap:";
+	cin>>n;
+	
+	cout<<"\n Enter the elements:";
+	for(int i=1;i<=n;i++)
+	{
+		cin>>a[i];
+	}
+	Heapify(n);
+}
+void AdjustMinHeap :: Adjust(int i,int n)
+{
+	int j=2*i,item=a[i];
+	while(j<=n)
+	{
+		if((j<n) && (a[j]>a[j+1]))
+		{
+			j++;
+		}
+		if(item<=a[j])
+			break;
+		a[j/2]=a[j];
+		j=2*j;
+	}
+	a[j/2]=item;
+}
+void AdjustMinHeap :: Heapify(int n)
+{
+	for(int i=n/2;i>=1;i--)
+		Adjust(i,n);
+}
+void AdjustMinHeap :: Show()
+{
+	cout<<"\n Min Heap is:";
+	for(int i=1;i<=n;i++)
+		cout<<a[i]<<"\t";
+}
+int main()
+{
+	AdjustMinHeap a;
+	a.Get();
+	a.Show();
+}
+
+
+ -----------------------------------------------------------------------------------------------------------------------------------------
+
+#include<iostream>
+using namespace std;
+class AdjustMaxHeap
+{
+	int a[10],n;
+	public:
+		void Adjust(int,int);
+		void Heapify(int);
+		void Get();
+		void Show();
+};
+void AdjustMaxHeap :: Get()
+{
+	cout<<"\n Enter the size of heap:";
+	cin>>n;
+	
+	cout<<"\n Enter the elements:";
+	for(int i=1;i<=n;i++)
+	{
+		cin>>a[i];
+	}
+	Heapify(n);
+}
+void AdjustMaxHeap :: Adjust(int i,int n)
+{
+	int j=2*i,item=a[i];
+	while(j<=n)
+	{
+		if((j<n) && (a[j]>a[j+1]))
+		{
+			j++;
+		}
+		if(item<=a[j])
+			break;
+		a[j/2]=a[j];
+		j=2*j;
+	}
+	a[j/2]=item;
+}
+void AdjustMaxHeap :: Heapify(int n)
+{
+	for(int i=n/2;i>=1;i--)
+		Adjust(i,n);
+}
+void AdjustMaxHeap :: Show()
+{
+	cout<<"\n Max Heap is:";
+	for(int i=1;i<=n;i++)
+		cout<<a[i]<<"\t";
+}
+int main()
+{
+	AdjustMaxHeap a;
+	a.Get();
+	a.Show();
+}

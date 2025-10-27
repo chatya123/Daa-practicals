@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int main(){
+    int n;
+    cout<<"Enter number of vertices: ";
+    cin>>n;
+    int G[10][10];
+    cout<<"Enter cost matrix (999 for no edge):\n";
+    for(int i=0;i<n;i++) for(int j=0;j<n;j++) cin>>G[i][j];
+
+    int selected[10]={0}, edge=0;
+    selected[0]=1;
+    cout<<"Edges in MST:\n";
+
+    while(edge<n-1){
+        int min=999,u=0,v=0;
+        for(int i=0;i<n;i++){
+            if(selected[i]){
+                for(int j=0;j<n;j++){
+                    if(!selected[j] && G[i][j]<min){
+                        min=G[i][j]; u=i; v=j;
+                    }
+                }
+            }
+        }
+        cout<<u<<" - "<<v<<" : "<<G[u][v]<<endl;
+        selected[v]=1;
+        edge++;
+    }
+}

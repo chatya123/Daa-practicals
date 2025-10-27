@@ -1,0 +1,36 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Item { int value, weight; double ratio; };
+
+bool cmp(Item a, Item b){ return a.ratio > b.ratio; }
+
+int main(){
+    int n, W;
+    cout << "Enter number of items: ";
+    cin >> n;
+    cout << "Enter max weight: ";
+    cin >> W;
+
+    Item items[n];
+    for(int i=0;i<n;i++){
+        cout<<"Enter value and weight: ";
+        cin>>items[i].value>>items[i].weight;
+        items[i].ratio=(double)items[i].value/items[i].weight;
+    }
+
+    sort(items,items+n,cmp);
+
+    double total=0;
+    for(int i=0;i<n;i++){
+        if(W>=items[i].weight){
+            total+=items[i].value;
+            W-=items[i].weight;
+        } else {
+            total+=items[i].ratio*W;
+            break;
+        }
+    }
+    cout<<"Maximum value = "<<total<<endl;
+}

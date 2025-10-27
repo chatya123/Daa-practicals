@@ -1,0 +1,104 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <chrono>
+#include <cstdlib>
+using namespace std;
+using namespace chrono;
+
+// Heapify for ascending order
+void heapifyAsc(vector<int> &arr, int n, int i) {
+    int largest = i; // root
+    int l = 2*i + 1;
+    int r = 2*i + 2;
+
+    if (l < n && arr[l] > arr[largest]) largest = l;
+    if (r < n && arr[r] > arr[largest]) largest = r;
+
+    if (largest != i) {
+        swap(arr[i], arr[largest]);
+        heapifyAsc(arr, n, largest);
+    }
+}
+
+// Heapify for descending order
+void heapifyDesc(vector<int> &arr, int n, int i) {
+    int smallest = i; // root
+    int l = 2*i + 1;
+    int r = 2*i + 2;
+
+    if (l < n && arr[l] < arr[smallest]) smallest = l;
+    if (r < n && arr[r] < arr[smallest]) smallest = r;
+
+    if (smallest != i) {
+        swap(arr[i], arr[smallest]);
+        heapifyDesc(arr, n, smallest);
+    }
+}
+
+// Heap Sort for ascending
+void heapSortAsc(vector<int> &arr) {
+    int n = arr.size();
+
+    // Build max heap
+    for (int i = n/2 - 1; i >= 0; i--)
+        heapifyAsc(arr, n, i);
+
+    // Extract elements
+    for (int i = n - 1; i > 0; i--) {
+        swap(arr[0], arr[i]);
+        heapifyAsc(arr, i, 0);
+    }
+}
+
+// Heap Sort for descending
+void heapSortDesc(vector<int> &arr) {
+    int n = arr.size();
+
+    // Build min heap
+    for (int i = n/2 - 1; i >= 0; i--)
+        heapifyDesc(arr, n, i);
+
+    // Extract elements
+    for (int i = n - 1; i > 0; i--) {
+        swap(arr[0], arr[i]);
+        heapifyDesc(arr, i, 0);
+    }
+}
+
+// Function to generate random array
+vector<int> generateArray(int n) {
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++)
+        arr[i] = rand() % 10000; // Random values from 0 to 9999
+    return arr;
+}
+
+// Function to measure execution time
+void measureHeapSort(int n) {
+    vector<int> arr = generateArray(n);
+    vector<int> arrAsc = arr;
+    vector<int> arrDesc = arr;
+
+    cout << "\nArray Size: " << n;
+
+    auto startAsc = high_resolution_clock::now();
+    heapSortAsc(arrAsc);
+    auto stopAsc = high_resolution_clock::now();
+    auto durationAsc = duration_cast<microseconds>(stopAsc - startAsc);
+    cout << "\n→ Ascending Sort Time: " << durationAsc.count() << " microseconds";
+
+    auto startDesc = high_resolution_clock::now();
+    heapSortDesc(arrDesc);
+    auto stopDesc = high_resolution_clock::now();
+    auto durationDesc = duration_cast<microseconds>(stopDesc - startDesc);
+    cout << "\n→ Descending Sort Time: " << durationDesc.count() << " microseconds\n";
+}
+
+int main() {
+    srand(time(0)); // Seed for random number generation
+    measureHeapSort(1000);
+    measureHeapSort(2000);
+    measureHeapSort(3000);
+    return 0;
+}

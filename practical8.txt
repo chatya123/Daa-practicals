@@ -1,0 +1,96 @@
+#include<iostream>
+#include<conio.h>
+#include<time.h>
+#include<stdlib.h>
+using namespace std;
+
+class BSearch
+{
+	int A[100],Size;
+public:
+    int Get();
+	void sort();
+	int Search(int,int,int);
+	void show(int);	
+};
+int BSearch :: Get()
+{
+	cout<<"\n Enter the Size of List:";
+	cin>>Size;
+	
+	cout<<"\n The elements of List are:\n";
+	//randomize();
+	for(int i=1;i<=Size;i++)
+	{
+		A[i]=rand()%100;
+		cout<<A[i]<<endl;
+	}
+	sort();
+	cout<<"\n After sorting:\n";
+	for(int i=1;i<=Size;i++)
+	{
+		cout<<A[i]<<endl;
+	}
+	return 0;
+}
+void BSearch :: sort()
+{
+	for(int i=1;i<=Size;i++)
+	{
+		for(int j=1;j<=Size;j++)
+		{
+			if(A[i]<A[j])
+			{
+				int temp=A[i];
+				A[i]=A[j];
+				A[j]=temp;
+			}
+		}
+	}
+}
+int BSearch :: Search(int i,int j,int x)
+{
+	int mid;
+	if(j==i)
+	{
+		if(x==A[i])
+		   return i;
+		else
+		   return 0;   
+	}
+	else
+	    mid=(i+j)/2;
+	if(x==A[mid])
+	    return mid;
+    else if(x<A[mid])
+	    return Search(i,mid-1,x);
+    else
+	    return Search(mid+1,j,x);				    
+}
+void BSearch :: show(int x)
+{
+	int t=Search(1,Size,x);
+	if(t==0)
+	     cout<<"\n Element is not found";
+	else
+	     cout<<"\n Elements is found at location"<<t;     
+}
+int main()
+{
+	int start,end;
+	BSearch b;
+	int No;
+	//clrscr();
+	
+	start=clock();
+	
+	b.Get();
+	cout<<"\n Enter element to search:";
+	cin>>No;
+	b.show(No);
+	
+	end=clock();
+	
+	cout<<"\n The execution time is:"<<(end-start)/CLK_TCK;
+	//getch();
+}
